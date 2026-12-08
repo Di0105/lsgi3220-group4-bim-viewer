@@ -166,6 +166,7 @@ function selectRoom(r, fly) {
 function setCam(k) {
   const s = Math.max(M.max_m[0] - M.min_m[0], M.max_m[1] - M.min_m[1]);
   if (k === "aerial") tween(new THREE.Vector3(s * 0.62, s * 0.55, s * 0.72), new THREE.Vector3(0, 0, 0), true);
+  if (k === "sw") tween(new THREE.Vector3(-s * 0.78, s * 0.86, s * 0.98), new THREE.Vector3(0, -1, 0), true);
   if (k === "plan") tween(new THREE.Vector3(0, s * 1.15, 0.01), new THREE.Vector3(0, 0, 0), true);
   if (k === "living") {
     const camPos = toThree(7.65, -3.25, 2.35);
