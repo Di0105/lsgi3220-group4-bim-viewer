@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LSGI3220 Group 4 · Residential Floor BIM Viewer</title>
+    <meta name="description" content="Interactive web viewer of the LSGI3220 Group 4 Revit 2024 residential floor model, with a room tool, coordinates, sections and solar presets." />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side">
+        <header>
+          <div class="kicker">LSGI3220 · PolyU LSGS · Group 4</div>
+          <h1>Residential Floor BIM Viewer</h1>
+          <p class="sub">Eight flats (A to H) and a shared core, modelled by hand in Revit 2024 and streamed here with the original coordinates.</p>
+        </header>
+
+        <section>
+          <h2>Flats</h2>
+          <div id="flatBtns" class="chips"></div>
+        </section>
+
+        <section>
+          <h2>Layers</h2>
+          <div id="layerBtns" class="toggles"></div>
+        </section>
+
+        <section>
+          <h2>Room tool <span id="roomCount" class="muted"></span></h2>
+          <input id="roomSearch" placeholder="Search room name or number" />
+          <div id="roomList"></div>
+        </section>
+
+        <section>
+          <h2>Section and sun</h2>
+          <label class="row">Horizontal cut <span id="cutVal" class="muted">off</span></label>
+          <input id="cut" type="range" min="0" max="3200" step="50" value="3200" />
+          <div class="chips" id="sunBtns">
+            <button data-sun="summer">Solar summer · 21 Jun 14:45</button>
+            <button data-sun="winter">Solar winter · 21 Dec 15:00</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Views</h2>
+          <div class="chips" id="camBtns">
+            <button data-cam="aerial">Southeast aerial</button>
+            <button data-cam="plan">Top plan</button>
+            <button data-cam="living">Flat G living room</button>
+          </div>
+          <div class="chips">
+            <button id="measureBtn">Measure distance</button>
+            <a class="btn" id="ifcLink" download>Download IFC4</a>
+          </div>
+        </section>
+
+        <footer>Built from the Group 4 Part A model (Revit 2024, saved 9 Dec 2026). Coordinates are Revit internal coordinates in millimetres.</footer>
+      </aside>
+
+      <main id="stage">
+        <div id="loading">Loading model…</div>
+        <div id="hud">
+          <div><b>Cursor</b> <span id="coord">move over the model</span></div>
+          <div id="measureOut"></div>
+        </div>
+        <div id="card" class="hidden"></div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
