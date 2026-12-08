@@ -6,7 +6,7 @@ const BASE = import.meta.env.BASE_URL;
 const FLATS = ["A", "B", "C", "D", "E", "F", "G", "H", "Core"];
 const FLAT_COL = { A: 0xe9a6a1, B: 0xf6cfcb, C: 0x3775ba, D: 0x6a9bd1, E: 0x9ec2e6, F: 0x0f4d92, G: 0x2a8c82, H: 0xd9822b, Core: 0x9aa3ad };
 const CAT_STYLE = {
-  Walls: { color: 0xeeebe5 }, Floors: { color: 0xd8cfc2 }, Doors: { color: 0xb07a4a }, Windows: { color: 0x9ec9e2, opacity: 0.45 },
+  Walls: { color: 0xf3f1ec }, Floors: { color: 0xece4d6 }, Doors: { color: 0xb07a4a }, Windows: { color: 0x9ec9e2, opacity: 0.45 },
   "Curtain Panels": { color: 0xa9d3ea, opacity: 0.38 }, Mullions: { color: 0x5b6470 }, Furniture: { material: true }, Plumbing: { color: 0xf4f6f8 },
   Lighting: { color: 0xf3d27a }, Railings: { color: 0x8b939c }, Casework: { material: true }, Generic: { color: 0xc9c2b8 },
 };
@@ -64,7 +64,12 @@ async function load() {
     scene.add(mesh);
     groups[g.name] = mesh;
   }
-  buildRooms(); buildUI(); setSun("summer"); setCam("aerial"); resize();
+  buildRooms(); buildUI(); setSun("summer"); resize();
+  const q = new URLSearchParams(location.search);
+  setCam(q.get("cam") || "aerial");
+  if (q.get("flat")) document.querySelectorAll("#flatBtns button").forEach((b) => { if (b.textContent === "Flat " + q.get("flat")) b.click(); });
+  const qr = q.get("room") && M.rooms.find((x) => x.number === q.get("room"));
+  if (qr) { selectRoom(qr, true); if (tw) { camera.position.copy(tw.p1); controls.target.copy(tw.t1); tw = null; } }
   document.getElementById("loading").remove();
   document.getElementById("ifcLink").href = BASE + "data/LSGI3220_Group4_PartA.ifc";
   animate();
